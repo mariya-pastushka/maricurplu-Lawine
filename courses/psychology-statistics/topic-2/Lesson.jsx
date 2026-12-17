@@ -1,5 +1,6 @@
 import {Icon} from "../../../components/Icons";
 import Example from "./Examples";
+import PartNav from "./PartNav";
 import {Fraction} from "./Math";
 import "./topic.css";
 
@@ -27,11 +28,7 @@ export default function TopicTwo() {
         <a className="back" href="/courses/psychology-statistics/"><Icon name="prev" size={17}/> Статистика в психологии</a>
         <div className="topic-hero-grid">
           <div>
-            <p className="topic-kicker">
-              <span lang="en">Topic 2</span><span aria-hidden="true">·</span>
-              <span aria-current="page">Часть 1</span><span aria-hidden="true">·</span>
-              <a className="topic-source" href="./variability/">Часть 2</a>
-            </p>
+            <PartNav current={1}/>
             <h1>Меры центральной тенденции</h1>
             <p className="topic-lead">Что считать типичным результатом, если перед тобой целый список баллов? Разберём, как на один и тот же вопрос отвечают среднее, медиана и мода.</p>
           </div>
@@ -49,8 +46,7 @@ export default function TopicTwo() {
             <a className="topic-next" href="./variability/">Часть 2 · Меры разброса <Icon name="next" size={16}/></a>
             <h2>Дальше в Topic 2</h2>
             <ul>
-              <li>Представление данных (data representation)</li>
-              <li>Пики и асимметрия распределения (unimodality, bimodality and skewness)</li>
+              <li><a className="topic-source" href="./distributions/">Часть 3 · Графики и форма распределения</a></li>
               <li>Вероятностное мышление (probabilistic reasoning)</li>
             </ul>
           </div>

@@ -2,6 +2,7 @@ import {Icon} from "../../../components/Icons";
 import {Table} from "./Examples";
 import {Formula, Fraction, Ratio} from "./Math";
 import SpreadExample from "./VariabilityExamples";
+import PartNav from "./PartNav";
 import "./topic.css";
 
 const chapters = [
@@ -49,11 +50,7 @@ export default function Variability() {
       <a className="back" href="../"><Icon name="prev" size={17}/> Topic 2 · Меры центральной тенденции</a>
       <div className="topic-hero-grid">
         <div>
-          <p className="topic-kicker">
-            <span lang="en">Topic 2</span><span aria-hidden="true">·</span>
-            <a className="topic-source" href="../">Часть 1</a><span aria-hidden="true">·</span>
-            <span aria-current="page">Часть 2</span>
-          </p>
+          <PartNav current={2}/>
           <h1>Меры разброса и положение в распределении</h1>
           <p className="topic-lead">Две выборки могут иметь одинаковую медиану, хотя результаты в одной из них лежат гораздо дальше друг от друга. Разберём, как измерить этот разброс и как описать положение отдельного результата.</p>
         </div>
@@ -190,6 +187,7 @@ export default function Variability() {
             </ol>
           </SpreadExample>
           <p className="topic-takeaway">Если просят описать выборку целиком, выбери меру разброса и укажи единицы. Если просят найти область по среднему и SD, выпиши порог и знак сравнения. Так сразу видно, входят ли наблюдения на границе.</p>
+          <a className="topic-next" href="../distributions/">Часть 3 · Графики и форма распределения <Icon name="next" size={16}/></a>
         </Part>
       </div>
     </div>

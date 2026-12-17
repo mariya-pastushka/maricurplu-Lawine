@@ -39,7 +39,7 @@ export function FrequencyTable({language, second = false, entries = frequencyRow
   return <Table headers={labels} rows={rows} total={[ru ? "Итого" : "Total", size, number(100, language), "—"]}/>;
 }
 
-function KetchupTable({language}) {
+export function KetchupTable({language}) {
   const ru = language === "ru";
   return <Table
     headers={ru ? ["Код", "Предпочитаемый вид", "Частота", "%"] : ["Code", "Preferred ketchup", "Frequency", "%"]}
@@ -48,7 +48,7 @@ function KetchupTable({language}) {
   />;
 }
 
-function DaysChart({language}) {
+export function DaysChart({language}) {
   const ru = language === "ru";
   const caption = ru ? "Число дней наказания за нарушение" : "Number of days punishment per infraction";
   const frequency = ru ? "Частота" : "Frequency";

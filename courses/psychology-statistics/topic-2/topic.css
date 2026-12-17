@@ -18,6 +18,7 @@
 }
 .topic-kicker {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 9px;
   margin: 0 0 14px;
@@ -196,6 +197,11 @@
 .topic-figure { max-width: 545px; margin: 12px auto; }
 .topic-figure svg { display: block; width: 100%; font-size: 14px; }
 .topic-figure figcaption { text-align: center; font-size: .84rem; line-height: 1.4; color: var(--topic-text); }
+.distribution-chart { width: 100%; margin-block: 18px; }
+.distribution-chart svg { font-variant-numeric: tabular-nums; }
+.topic-prompt .distribution-readout { text-align: center; color: #8b3657; font-weight: 650; }
+.topic-prompt .distribution-note { color: var(--muted); font-size: .86rem; }
+.topic-select select { max-width: 100%; }
 .topic-select { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--topic-text); font-size: .88rem; }
 .topic-select select { border: 1px solid #aac1d0; border-radius: 6px; background: #fff; padding: 7px 9px; font: inherit; color: inherit; }
 .topic-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
