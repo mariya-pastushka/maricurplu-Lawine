@@ -27,7 +27,11 @@ export default function TopicTwo() {
         <a className="back" href="/courses/psychology-statistics/"><Icon name="prev" size={17}/> Статистика в психологии</a>
         <div className="topic-hero-grid">
           <div>
-            <p className="topic-kicker"><span lang="en">Topic 2</span><span aria-hidden="true">·</span> Часть 1</p>
+            <p className="topic-kicker">
+              <span lang="en">Topic 2</span><span aria-hidden="true">·</span>
+              <span aria-current="page">Часть 1</span><span aria-hidden="true">·</span>
+              <a className="topic-source" href="./variability/">Часть 2</a>
+            </p>
             <h1>Меры центральной тенденции</h1>
             <p className="topic-lead">Что считать типичным результатом, если перед тобой целый список баллов? Разберём, как на один и тот же вопрос отвечают среднее, медиана и мода.</p>
           </div>
