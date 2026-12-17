@@ -49,7 +49,11 @@ export default function Variability() {
       <a className="back" href="../"><Icon name="prev" size={17}/> Topic 2 · Меры центральной тенденции</a>
       <div className="topic-hero-grid">
         <div>
-          <p className="topic-kicker"><span lang="en">Topic 2</span><span aria-hidden="true">·</span> Часть 2</p>
+          <p className="topic-kicker">
+            <span lang="en">Topic 2</span><span aria-hidden="true">·</span>
+            <a className="topic-source" href="../">Часть 1</a><span aria-hidden="true">·</span>
+            <span aria-current="page">Часть 2</span>
+          </p>
           <h1>Меры разброса и положение в распределении</h1>
           <p className="topic-lead">Две выборки могут иметь одинаковую медиану, хотя результаты в одной из них лежат гораздо дальше друг от друга. Разберём, как измерить этот разброс и как описать положение отдельного результата.</p>
         </div>
