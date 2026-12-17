@@ -11,31 +11,32 @@ const number = (value, language, digits = 1) =>
     maximumFractionDigits: digits
   });
 
-function Table({headers, rows, total}) {
+export function Table({headers, rows, total}) {
   return (
     <table className="topic-table">
       <thead><tr>{headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
       <tbody>{rows.map(([label, ...values]) => (
         <tr key={label}><th scope="row">{label}</th>{values.map((value, i) => <td key={i}>{value}</td>)}</tr>
       ))}</tbody>
-      <tfoot><tr><th scope="row">{total[0]}</th>{total.slice(1).map((value, i) => <td key={i}>{value}</td>)}</tr></tfoot>
+      {total && <tfoot><tr><th scope="row">{total[0]}</th>{total.slice(1).map((value, i) => <td key={i}>{value}</td>)}</tr></tfoot>}
     </table>
   );
 }
 
-function FrequencyTable({language, second = false}) {
+export function FrequencyTable({language, second = false, entries = frequencyRows}) {
   const ru = language === "ru";
   const labels = ru ? ["Концентрация (нг/дл)", "Частота", "Процент", "Накопленный %"] :
     ["Saliva testosterone (ng/dl)", "Frequency", "Percentage", "Cumulative percentage"];
   if (second) {
     return <Table headers={labels.slice(0, 2)} rows={secondSample} total={[ru ? "Итого" : "Total", 25]}/>;
   }
+  const size = entries.reduce((sum, [, count]) => sum + count, 0);
   let cumulative = 0;
-  const rows = frequencyRows.map(([score, count]) => {
+  const rows = entries.map(([score, count]) => {
     cumulative += count;
-    return [score, count, number(count / 15 * 100, language), number(cumulative / 15 * 100, language)];
+    return [score, count, number(count / size * 100, language), number(cumulative / size * 100, language)];
   });
-  return <Table headers={labels} rows={rows} total={[ru ? "Итого" : "Total", 15, number(100, language), "—"]}/>;
+  return <Table headers={labels} rows={rows} total={[ru ? "Итого" : "Total", size, number(100, language), "—"]}/>;
 }
 
 function KetchupTable({language}) {
@@ -72,7 +73,7 @@ function DaysChart({language}) {
   </figure>;
 }
 
-function DotPlot({values, language, marker, label}) {
+export function DotPlot({values, language, marker, label}) {
   const counts = Array.from({length: values.at(-1) + 1}, () => 0);
   for (const value of values) counts[value]++;
   const max = Math.max(12, values.at(-1));
@@ -80,10 +81,12 @@ function DotPlot({values, language, marker, label}) {
   const caption = language === "ru" ? "Концентрация тестостерона в слюне (нг/дл)" : "Saliva testosterone concentration (ng/dl)";
 
   return <figure className="topic-figure">
-    <svg viewBox="0 0 440 112" role="img" aria-label={caption + ": " + values.join(", ") + ". " + label}>
+    <svg viewBox="0 0 440 112" role="img" aria-label={caption + ": " + values.join(", ") + (label ? ". " + label : "")}>
       <path d="M23 86H417" stroke="#93abbc"/>
-      <path d={`M${x(marker)} 27V86`} stroke={accent} strokeWidth="2" strokeDasharray="4 4"/>
-      <text x={x(marker)} y="18" textAnchor="middle" fill={accent} fontWeight="600">{label}</text>
+      {marker != null && <>
+        <path d={`M${x(marker)} 27V86`} stroke={accent} strokeWidth="2" strokeDasharray="4 4"/>
+        <text x={x(marker)} y="18" textAnchor="middle" fill={accent} fontWeight="600">{label}</text>
+      </>}
       {Array.from({length: max + 1}, (_, value) => (
         <g key={value}>
           {Array.from({length: counts[value] ?? 0}, (_, i) => (
@@ -131,11 +134,14 @@ const visuals = {
 };
 
 export default function Example({name, children}) {
+  return <WorkedExample copy={examples[name]} Visual={visuals[name]}>{children}</WorkedExample>;
+}
+
+export function WorkedExample({copy, Visual, children}) {
   const [language, setLanguage] = useState("en");
   const id = useId();
   const ru = language === "ru";
-  const [title, question, task] = examples[name][language];
-  const Visual = visuals[name];
+  const [title, question, task] = copy[language];
   return (
     <article className="topic-example" aria-labelledby={id}>
       <div className="topic-prompt">
@@ -149,7 +155,7 @@ export default function Example({name, children}) {
         </div>
         <div id={id + "-prompt"} lang={language}>
           <p>{question}</p>
-          <Visual language={language}/>
+          {Visual && <Visual language={language}/>}
           <p className="topic-task">{task}</p>
         </div>
       </div>

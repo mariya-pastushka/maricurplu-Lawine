@@ -89,6 +89,20 @@
 .topic-sidebar nav a:hover { background: #e9f2f7; text-decoration: underline; }
 .topic-upcoming { margin-top: 23px; padding-top: 19px; border-top: 1px solid var(--topic-border); }
 .topic-upcoming li { margin-bottom: 9px; color: var(--muted); }
+.topic-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #e5eff5;
+  color: #325b76;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.topic-next:hover, .topic-source:hover { text-decoration: underline; }
+.topic-upcoming .topic-next { margin-bottom: 15px; }
+.topic-source { color: #325b76; text-decoration: underline; text-underline-offset: 3px; }
 
 .topic-part { scroll-margin-top: 22px; }
 .topic-part + .topic-part { margin-top: 39px; padding-top: 27px; border-top: 1px solid var(--topic-border); }
@@ -172,6 +186,10 @@
 .topic-table th, .topic-table td { padding: 7px 8px; border-bottom: 1px solid var(--topic-border); overflow-wrap: anywhere; }
 .topic-table thead, .topic-table tfoot { background: #e5eff5; }
 .topic-table tbody th { font-weight: 500; }
+.topic-solution .topic-table { margin-block: 12px; }
+.topic-data-stack { display: grid; gap: 13px; }
+.topic-phrases { margin-block: 10px 0; padding-left: 1.4rem; }
+.topic-phrases li + li { margin-top: 3px; }
 .topic-table :is(th, td):not(:first-child) { text-align: center; }
 .topic-table:has(th:nth-child(4)) th:first-child { width: 27%; }
 .topic-table:has(th:nth-child(4)) th:nth-child(2) { width: 25%; }

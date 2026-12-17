@@ -1,5 +1,6 @@
 import {Icon} from "../../../components/Icons";
 import Example from "./Examples";
+import {Fraction} from "./Math";
 import "./topic.css";
 
 const contents = [
@@ -10,17 +11,6 @@ const contents = [
   ["mean", "Среднее как точка равновесия"],
   ["summary", "Как выбрать показатель"]
 ];
-
-function Fraction({numerator, denominator}) {
-  return (
-    <math className="topic-fraction">
-      <mfrac>
-        {typeof numerator === "number" ? <mn>{numerator}</mn> : numerator}
-        {typeof denominator === "number" ? <mn>{denominator}</mn> : denominator}
-      </mfrac>
-    </math>
-  );
-}
 
 function Part({index, children}) {
   const [id, title] = contents[index];
@@ -52,9 +42,9 @@ export default function TopicTwo() {
             <ul>{contents.map(([id, title]) => <li key={id}><a href={"#" + id}>{title}</a></li>)}</ul>
           </nav>
           <div className="topic-upcoming">
+            <a className="topic-next" href="./variability/">Часть 2 · Меры разброса <Icon name="next" size={16}/></a>
             <h2>Дальше в Topic 2</h2>
             <ul>
-              <li>Меры разброса (measures of dispersion) и положение в распределении (location within a distribution)</li>
               <li>Представление данных (data representation)</li>
               <li>Пики и асимметрия распределения (unimodality, bimodality and skewness)</li>
               <li>Вероятностное мышление (probabilistic reasoning)</li>
@@ -160,6 +150,7 @@ export default function TopicTwo() {
               <li><strong>Среднее (mean)</strong> — когда сравниваешь числовые измерения на шкале с осмысленными шагами. При сильной асимметрии или двух выраженных группах полезно посмотреть на график распределения: среднее может попадать туда, где наблюдений почти нет.</li>
             </ul>
             <p className="topic-takeaway">Когда пишешь вывод, назови меру, значение и единицы. Например: «Медианная концентрация тестостерона в слюне у 15 участников составила 5 нг/дл».</p>
+            <a className="topic-next" href="./variability/">Часть 2 · Меры разброса <Icon name="next" size={16}/></a>
           </Part>
         </div>
       </div>
