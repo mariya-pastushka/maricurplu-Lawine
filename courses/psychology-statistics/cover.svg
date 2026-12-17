@@ -1,16 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230">
-  <title>Мягкие столбики диаграммы с зайчиком</title>
-  <rect width="500" height="230" fill="#f9e7cc"/>
-  <ellipse cx="251" cy="191" rx="105" ry="8" fill="#ecd4b8"/>
-  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-    <rect x="162" y="127" width="49" height="57" rx="11" fill="#eab497" stroke="#a5796c"/>
-    <rect x="224" y="98" width="49" height="86" rx="11" fill="#efc88e" stroke="#a68962"/>
-    <path d="M288 85q0-9 5-14l-2-22q-1-11 7-12 8-1 10 11l3 16h6l3-23q2-11 10-10 8 2 6 13l-3 25q8 5 8 17v87q0 11-11 11h-31q-11 0-11-11Z" fill="#fff3df" stroke="#a78970"/>
-    <path d="m298 45 2 14m29-20-2 17" stroke="#edc1b6" stroke-width="3.5"/>
-    <g fill="#645365"><ellipse cx="304" cy="85" rx="2.8" ry="3.8"/><ellipse cx="324" cy="85" rx="2.8" ry="3.8"/></g>
-    <path d="M311 91q3 4 6 0" fill="none" stroke="#645365" stroke-width="2.3"/>
-    <g fill="#edb9b4"><ellipse cx="297" cy="91" rx="4.5" ry="2.8"/><ellipse cx="332" cy="91" rx="4.5" ry="2.8"/></g>
-    <path d="M153 184h197" stroke="#a38977"/>
-    <path d="M205 56q1 7 8 10-7 2-8 10-2-8-9-10 7-3 9-10Z" fill="#d7a778"/>
+  <title>Листы исследования с диаграммой рассеяния и распределением</title>
+  <rect width="500" height="230" fill="#f5e2c8"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-10 222 113)">
+      <rect x="102" y="38" width="216" height="145" rx="6" transform="translate(3 5)" fill="#dbbea1"/>
+      <rect x="102" y="38" width="216" height="145" rx="6" fill="#fff7e8" stroke="#b39980" stroke-width="1.6"/>
+      <path d="M122 54h44m5 0h9" stroke="#ab8d7e" stroke-width="3"/>
+      <path d="M130 79h161m-161 24h161m-161 24h161m-161 24h161" stroke="#e4d3bd"/>
+      <path d="M130 70v88h163" fill="none" stroke="#9c8377" stroke-width="1.7"/>
+      <path d="m141 137 135-58" fill="none" stroke="#ae6d78" stroke-width="2.5"/>
+      <g fill="#7d8699">
+        <circle cx="150" cy="143" r="3.6"/><circle cx="158" cy="124" r="4"/>
+        <circle cx="171" cy="137" r="3.2"/><circle cx="178" cy="115" r="4"/>
+        <circle cx="188" cy="113" r="3.5"/><circle cx="197" cy="123" r="3"/>
+        <circle cx="206" cy="99" r="3.8"/><circle cx="217" cy="111" r="4"/>
+        <circle cx="225" cy="91" r="3.5"/><circle cx="239" cy="101" r="3.6"/>
+        <circle cx="251" cy="84" r="3.5"/><circle cx="267" cy="87" r="3.6"/>
+      </g>
+    </g>
+    <g transform="rotate(7 321 146)">
+      <rect x="253" y="101" width="140" height="94" rx="5" transform="translate(2 4)" fill="#d6b799"/>
+      <rect x="253" y="101" width="140" height="94" rx="5" fill="#fae5c9" stroke="#ac8d76" stroke-width="1.6"/>
+      <path d="M269 115h24" stroke="#b4967e" stroke-width="2.4"/>
+      <path d="M271 177v-7h12v-12h13v-13h13v-13h13v-5h13v13h13v16h13v10h13v11Z" fill="#e5b08a"/>
+      <path d="M271 172c23 0 29-40 51-40 21 0 29 40 52 40" fill="none" stroke="#9a5c70" stroke-width="2.5"/>
+      <path d="M268 178h109" stroke="#a18676" stroke-width="1.6"/>
+    </g>
   </g>
 </svg>

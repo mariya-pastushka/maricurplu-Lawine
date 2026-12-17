@@ -1,19 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230">
-  <title>Розовый компьютер-кот</title>
-  <rect width="500" height="230" fill="#f5dce5"/>
-  <ellipse cx="250" cy="191" rx="103" ry="8" fill="#e8c4d3"/>
-  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
-    <path d="m177 61 2-26q1-9 9-4l29 18m73 0 26-18q9-5 10 4l3 28" fill="#efbecd" stroke="#846a82"/>
-    <rect x="167" y="46" width="165" height="114" rx="20" fill="#f9e6e9" stroke="#846a82"/>
-    <rect x="180" y="58" width="139" height="77" rx="13" fill="#79768e" stroke="#685f77"/>
-    <path d="M190 80v-4q0-7 8-7h16" fill="none" stroke="#aba7b9"/>
-    <g stroke="#fff6eb" fill="none" stroke-width="3.4">
-      <path d="m221 91-8 6 8 6m56-12 8 6-8 6M241 99q4 9 8 1 4 8 9-1"/>
+  <title>Слои микросхемы и дорожки печатной платы</title>
+  <rect width="500" height="230" fill="#eed9e2"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="m84 157 152-62 170 55-157 66Z" fill="#ddc2d0"/>
+    <path d="m83 145 154-62 169 56v7l-157 66L83 152Z" fill="#a48099" stroke="#8c7086" stroke-width="1.5"/>
+    <path d="m83 145 154-62 169 56-157 66Z" fill="#dcbcca" stroke="#8c7086" stroke-width="1.5"/>
+    <g fill="none" stroke="#fff2ea" stroke-width="2">
+      <path d="m128 148 24-10 17 6 35-14m-51 26 20-8 14 5 29-12m61 12 28 9 31-13m-68 11 20 7-36 15m61-61 21 7 17-7"/>
     </g>
-    <g fill="#eab6c8"><ellipse cx="208" cy="105" rx="6" ry="3"/><ellipse cx="291" cy="105" rx="6" ry="3"/></g>
-    <circle cx="304" cy="147" r="3.5" fill="#cc82a3"/>
-    <path d="m183 166 132 0q6 0 9 5l7 9q4 6-5 6H173q-8 0-5-6l8-10q2-4 7-4Z" fill="#eecada" stroke="#846a82"/>
-    <path d="M194 175h22m9 0h50m9 0h18" stroke="#c49bb0" stroke-width="3.5"/>
-    <path d="M365 70q1 8 8 10-7 1-8 10-2-9-9-10 7-2 9-10Z" fill="#d199b1"/>
+    <g fill="#aa7893"><circle cx="127" cy="148" r="2.8"/><circle cx="152" cy="156" r="2.8"/><circle cx="336" cy="149" r="2.8"/><circle cx="252" cy="182" r="2.8"/></g>
+    <g transform="matrix(1 .34 -1 .415 246 71)">
+      <rect x="9" y="11" width="78" height="82" rx="4" fill="#b28ea5"/>
+      <g stroke="#76697f" stroke-width="4.6">
+        <path d="M16 9V0m12 9V0m12 9V0m12 9V0m12 9V0m12 9V0M15 95v11m12-11v11m12-11v11m12-11v11m12-11v11m12-11v11M7 20H-4m11 12H-4m11 12H-4m11 12H-4m11 12H-4m11 12H-4M90 20h11M90 32h11M90 44h11M90 56h11M90 68h11M90 80h11"/>
+      </g>
+    </g>
+    <path d="m158 111 90-37 85 29v13l-90 39-85-30Z" fill="#746782" stroke="#645c74" stroke-width="1.7"/>
+    <path d="m158 111 90-37 85 29-90 39Z" fill="#aaa0b7" stroke="#645c74" stroke-width="1.7"/>
+    <path d="m189 107 59-25 53 18-59 25Z" fill="#c1b7c9"/>
+    <!-- The small gaps show how the upper layers align with the package. -->
+    <path d="M181 85v12m138-20v13m-77 29v11" stroke="#a8889b" stroke-width="1.3" stroke-dasharray="3 3"/>
+    <path d="m176 76 70-29 73 24v7l-74 32-69-24Z" fill="#b87e96" stroke="#966b82" stroke-width="1.5"/>
+    <path d="m176 76 70-29 73 24-74 32Z" fill="#e2adbb" stroke="#966b82" stroke-width="1.5"/>
+    <path d="m195 48 50-21 54 18v8l-50 21-54-18Z" fill="#9d9baa" stroke="#746d80" stroke-width="1.5"/>
+    <path d="m195 48 50-21 54 18-50 21Z" fill="#f7eee9" stroke="#8d8290" stroke-width="1.5"/>
+    <g fill="#b6c6cc"><path d="m214 48 18-8 13 4-18 8Zm17 6 18-8 16 5-18 8Z"/></g>
+    <path d="m236 38 11-4 30 10-10 4Z" fill="#c6aec0"/>
   </g>
 </svg>

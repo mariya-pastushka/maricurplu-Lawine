@@ -1,33 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335" width="560" height="335">
-  <title>Снежные горы с малиновым флажком</title>
+  <title>Альпийский хребет в утреннем свете</title>
   <defs>
-    <path id="peak" d="M93 249 243 66q17-21 34 0l137 183q15 21-12 25-139 17-294 0-33-4-15-25Z"/>
-    <clipPath id="summit"><use href="#peak"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#cfdfec"/><stop offset="1" stop-color="#f0f6f8"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="#5d88a6"/><stop offset="1" stop-color="#38637f"/>
+    </linearGradient>
+    <clipPath id="land">
+      <path d="M47 240q14-51 48-95 20-30 59-70 37-38 90-51 66-16 129 12 81 37 120 111 25 46 32 95-52 39-132 53-102 20-211 2-77-12-135-57Z"/>
+    </clipPath>
+    <path id="fir" d="m0 0-6 13h3l-6 10h4l-7 10h10v6h4v-6h10L5 23h4L3 13h3Z"/>
   </defs>
-  <ellipse cx="278" cy="281" rx="202" ry="13" fill="#d6e5ee"/>
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- The smaller peak sits behind the main one. -->
-    <path d="m287 241 73-113q13-19 26 0l77 116q11 18-11 21-77 9-154-1-26-4-11-23Z" fill="#c1d7e9" stroke="#819db6" stroke-width="3"/>
-    <path d="m342 158 18-30q13-19 26 0l21 32q-5 9-15 4l-12-7q-5-3-11 3-10 12-18 2-4-5-9-4Z" fill="#fffafe"/>
-    <path d="M262 61V26" stroke="#475c76" stroke-width="3.5"/>
-    <path d="M263 26q10-6 22-1t22 1l-7 10 7 8q-12 4-23-1t-21 0Z" fill="#d77796" stroke="#9e5878" stroke-width="2.5"/>
-    <use href="#peak" fill="#9dc9dc"/>
-    <g clip-path="url(#summit)">
-      <path d="M263 58q31 91 70 153 35 57-10 73l122-4-36-111Z" fill="#8bb8d1"/>
-      <path d="M165 126 253 34l81 75 8 37q-10 11-24 3l-16-10q-13-7-23 9l-8 12q-12 19-26 1l-8-11q-8-10-19-3l-9 6q-13 9-21-6-6-12-23-8Z" fill="#fffdf9"/>
+  <g clip-path="url(#land)">
+    <path d="M39 9h494v300H39Z" fill="url(#sky)"/>
+    <circle cx="354" cy="94" r="39" fill="#f4cba9"/>
+    <g fill="#f7fbfb">
+      <path d="M99 92q12-8 28-8 7-11 22-11 16 0 24 10 24-1 39 9Z"/>
+      <path d="M382 116q10-7 23-7 6-8 17-8 12 0 18 7 16 0 28 8Z"/>
     </g>
-    <use href="#peak" fill="none" stroke="#557d94" stroke-width="3.5"/>
-    <g fill="#3e5267">
-      <ellipse cx="222" cy="200" rx="4.7" ry="6.4"/>
-      <ellipse cx="267" cy="200" rx="4.7" ry="6.4"/>
-    </g>
-    <path d="M237 206q7 9 15 0" fill="none" stroke="#3e5267" stroke-width="3"/>
-    <g fill="#e8a9b3">
-      <ellipse cx="207" cy="209" rx="10" ry="5"/><ellipse cx="281" cy="209" rx="10" ry="5"/>
-    </g>
-    <!-- A low puff of snow breaks the straight edge of the silhouette. -->
-    <path d="M85 270q-18-1-16-14 2-11 15-10 2-21 21-20 15 0 21 13 16-5 22 8 12-1 15 10 2 12-14 13Z" fill="#fffdf9" stroke="#93adc0" stroke-width="2.8"/>
-    <path d="M407 65q1 9 9 12-8 2-9 12-2-10-10-12 8-3 10-12Z" fill="#e4a4b7"/>
-    <path d="M111 134q1 7 7 9-6 2-7 9-2-7-8-9 6-2 8-9Z" fill="#9ebed2"/>
+    <!-- The distant ridge recedes into the blue of the sky. -->
+    <path d="m36 189 54-37 18 6 45-42 27 22 34-30 39 49 100-2 29-40 18 10 11-7 50 40 23-12 54 36v63H36Z" fill="#a8c2d4"/>
+    <path d="m48 183 42-31 18 6 45-42-16 26-13 6-21 21-16-6Zm313-36 21-32 18 10 11-7 31 25-30-14-9 6-17-9Z" fill="#e7f0f5"/>
+    <!-- Large planes define the rock and its snowfields. -->
+    <path d="m23 241 89-45 47-46 21 5 49-50 20-8 37-53 26 31 16 27 19 10 43 51 20 6 54 41 61 28-24 47H39Z" fill="#e9f3f6"/>
+    <path d="m286 44 26 31 16 27 19 10 43 51 20 6 54 41 52 25-97 13-54-26-53-47-14-47-26-24 16-29Z" fill="url(#rock)"/>
+    <path d="m286 44 26 31 16 27-17-7 6 17-22-25-8-22-14 24-17 7Z" fill="#fbfaf4"/>
+    <path d="m327 102 20 10 43 51 20 6 54 41-42-20-22-14-22-6-34-41-9-1Z" fill="#b1cbd8"/>
+    <path d="m286 65-16 45-21 16-10 29-34 35 12-33 19-25 2-13 22-16Z" fill="#91b6c9"/>
+    <path d="m180 155-13 17-19 12-26 29-42 15 44-34 35-44Z" fill="#92b4c8"/>
+    <path d="m292 129 16 15 14 35 36 26-20-25-14-31-20-25Z" fill="#7da4ba"/>
+    <path d="M30 241q58-26 114-30 58-3 103 11 47 14 105 3 85-17 177-4l4 34-49 30-97 19-214 2-115-29Z" fill="#ccdee6"/>
+    <path d="M27 247q80-30 171-13 89 19 163 3 92-20 173-5l2 39q-106 49-247 51T27 285Z" fill="#eff5f4"/>
+    <path d="M136 304q17-16 69-25 72-12 99-21 24-8-8-11-14-2-23-6 14 2 32 3 49 4 20 17-21 10-80 23-45 11-54 22Z" fill="#b9d1de"/>
+    <g fill="#7597a6"><use href="#fir" transform="translate(421 201) scale(.62)"/><use href="#fir" transform="translate(435 204) scale(.5)"/></g>
+    <g fill="#40677a"><use href="#fir" transform="translate(99 210) scale(1.2)"/><use href="#fir" transform="translate(81 228) scale(.72)"/></g>
+  </g>
+  <g fill="none" stroke="#ad6682" stroke-linecap="round">
+    <path d="M286 44V24" stroke-width="1.8"/><path d="m287 24 18 4-18 6Z" fill="#b66887"/>
   </g>
 </svg>
