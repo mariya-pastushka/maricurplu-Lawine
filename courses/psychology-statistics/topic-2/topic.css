@@ -108,6 +108,8 @@
 .topic-measures div { border-left: 3px solid #a5c7da; padding: 12px 16px; border-radius: 0 9px 9px 0; background: var(--topic-light); }
 .topic-measures dt { font-weight: 700; }
 .topic-measures dd { margin: 4px 0 0; }
+.topic-measures dd p { margin: 0; }
+.topic-measures dd p + p { margin-top: 10px; }
 .topic-example {
   margin-top: 19px;
   border: 1px solid var(--topic-border);
@@ -133,16 +135,20 @@
 .topic-prompt p { margin: 8px 0 12px; }
 .topic-prompt .topic-task { margin: 13px 0 0; font-weight: 600; }
 .topic-solution h4 { margin: 0; color: var(--topic-warm); font-size: .86rem; }
-.topic-solution p { margin: 11px 0 0; }
+.topic-solution p { margin: 14px 0 0; }
+.topic-solution li p { margin-top: 8px; }
 .topic-solution ol, .topic-solution ul, .topic-choice { padding-left: 1.45rem; margin: 10px 0 0; }
-.topic-solution li + li, .topic-choice li + li { margin-top: 10px; }
+.topic-solution li + li { margin-top: 17px; }
+.topic-choice li + li { margin-top: 10px; }
 .topic-equation {
-  margin: 7px 0;
-  padding: 5px 11px;
+  margin: 10px 0;
+  padding: 8px 11px;
   border-radius: 5px;
   background: #f3f7fa;
   font-variant-numeric: tabular-nums;
 }
+.topic-fraction { math-style: normal; margin-inline: .12em; }
+.topic-inline-math { white-space: nowrap; }
 .topic-equation mark { padding: 1px 3px; border-radius: 3px; background: #f1dbe3; color: #762e4b; }
 .topic-values { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin: 0; padding: 0; }
 .topic-values li {
