@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230">
+  <title>Розовый компьютер-кот</title>
+  <rect width="500" height="230" fill="#f5dce5"/>
+  <ellipse cx="250" cy="191" rx="103" ry="8" fill="#e8c4d3"/>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+    <path d="m177 61 2-26q1-9 9-4l29 18m73 0 26-18q9-5 10 4l3 28" fill="#efbecd" stroke="#846a82"/>
+    <rect x="167" y="46" width="165" height="114" rx="20" fill="#f9e6e9" stroke="#846a82"/>
+    <rect x="180" y="58" width="139" height="77" rx="13" fill="#79768e" stroke="#685f77"/>
+    <path d="M190 80v-4q0-7 8-7h16" fill="none" stroke="#aba7b9"/>
+    <g stroke="#fff6eb" fill="none" stroke-width="3.4">
+      <path d="m221 91-8 6 8 6m56-12 8 6-8 6M241 99q4 9 8 1 4 8 9-1"/>
+    </g>
+    <g fill="#eab6c8"><ellipse cx="208" cy="105" rx="6" ry="3"/><ellipse cx="291" cy="105" rx="6" ry="3"/></g>
+    <circle cx="304" cy="147" r="3.5" fill="#cc82a3"/>
+    <path d="m183 166 132 0q6 0 9 5l7 9q4 6-5 6H173q-8 0-5-6l8-10q2-4 7-4Z" fill="#eecada" stroke="#846a82"/>
+    <path d="M194 175h22m9 0h50m9 0h18" stroke="#c49bb0" stroke-width="3.5"/>
+    <path d="M365 70q1 8 8 10-7 1-8 10-2-9-9-10 7-2 9-10Z" fill="#d199b1"/>
+  </g>
+</svg>

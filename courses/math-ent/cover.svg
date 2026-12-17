@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230">
+  <title>Улыбающийся угольник и розовый шар</title>
+  <rect width="500" height="230" fill="#d9edf5"/>
+  <ellipse cx="253" cy="193" rx="110" ry="8" fill="#c4deeb"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 249 125)">
+      <path d="M171 53q0-16 14-8l144 117q16 15-6 16H186q-15 0-15-15Z" fill="#8bb8d2" stroke="#4d728a" stroke-width="3.5" transform="translate(0 6)"/>
+      <path d="M171 53q0-16 14-8l144 117q16 15-6 16H186q-15 0-15-15Z" fill="#b3d8e9" stroke="#4d728a" stroke-width="3.5"/>
+      <path d="M199 86q0-4 4-1l51 43q4 4-2 4h-49q-4 0-4-4Z" fill="#d9edf5" stroke="#61879c" stroke-width="3"/>
+      <path d="m223 80-4 5m22 9-4 5m21 9-4 5" fill="none" stroke="#6f96ab" stroke-width="3"/>
+      <g fill="#405669"><ellipse cx="209" cy="151" rx="3.4" ry="4.4"/><ellipse cx="237" cy="151" rx="3.4" ry="4.4"/></g>
+      <path d="M219 155q4 5 8 0" stroke="#405669" stroke-width="2.5" fill="none"/>
+      <g fill="#e5a5b1"><ellipse cx="199" cy="157" rx="6" ry="3.4"/><ellipse cx="247" cy="157" rx="6" ry="3.4"/></g>
+    </g>
+    <circle cx="318" cy="160" r="26" fill="#ebb3c8" stroke="#9d6d87" stroke-width="3"/>
+    <path d="M304 151q3-5 9-6" fill="none" stroke="#fff4f6" stroke-width="4"/>
+    <path d="M325 65v13m-6.5-6.5h13" stroke="#83aabc" stroke-width="3.5"/>
+  </g>
+</svg>

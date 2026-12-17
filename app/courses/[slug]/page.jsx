@@ -1,0 +1,16 @@
+import {notFound} from "next/navigation";
+import {courses} from "../../../courses";
+import {Icon} from "../../../components/Icons";
+import {telegram} from "../../../components/Shell";
+export function generateStaticParams(){return courses.map(({slug})=>({slug}));}
+export const dynamicParams=false;
+export async function generateMetadata({params}){const {slug}=await params;return {title:courses.find(course=>course.slug===slug)?.title};}
+export default async function CoursePage({params}){
+  const {slug}=await params;
+  const course=courses.find(item=>item.slug===slug);
+  if(!course) notFound();
+  return <main id="main" className="course-page">
+    <a className="back" href="/#catalog"><Icon name="prev" size={17}/> Все курсы</a>
+    <section className="course-overview"><div><p className="eyebrow">{course.category}</p><h1>{course.title}</h1><p>{course.intro}</p><a className="course-contact" href={telegram} target="_blank" rel="noopener noreferrer">Обсудить курс <Icon name="telegram" size={17}/></a></div><img src={course.cover} alt={course.alt} width="500" height="230"/></section>
+  </main>
+}

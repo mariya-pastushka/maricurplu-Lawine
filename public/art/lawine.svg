@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 335" width="560" height="335">
+  <title>Снежные горы с малиновым флажком</title>
+  <defs>
+    <path id="peak" d="M93 249 243 66q17-21 34 0l137 183q15 21-12 25-139 17-294 0-33-4-15-25Z"/>
+    <clipPath id="summit"><use href="#peak"/></clipPath>
+  </defs>
+  <ellipse cx="278" cy="281" rx="202" ry="13" fill="#d6e5ee"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- The smaller peak sits behind the main one. -->
+    <path d="m287 241 73-113q13-19 26 0l77 116q11 18-11 21-77 9-154-1-26-4-11-23Z" fill="#c1d7e9" stroke="#819db6" stroke-width="3"/>
+    <path d="m342 158 18-30q13-19 26 0l21 32q-5 9-15 4l-12-7q-5-3-11 3-10 12-18 2-4-5-9-4Z" fill="#fffafe"/>
+    <path d="M262 61V26" stroke="#475c76" stroke-width="3.5"/>
+    <path d="M263 26q10-6 22-1t22 1l-7 10 7 8q-12 4-23-1t-21 0Z" fill="#d77796" stroke="#9e5878" stroke-width="2.5"/>
+    <use href="#peak" fill="#9dc9dc"/>
+    <g clip-path="url(#summit)">
+      <path d="M263 58q31 91 70 153 35 57-10 73l122-4-36-111Z" fill="#8bb8d1"/>
+      <path d="M165 126 253 34l81 75 8 37q-10 11-24 3l-16-10q-13-7-23 9l-8 12q-12 19-26 1l-8-11q-8-10-19-3l-9 6q-13 9-21-6-6-12-23-8Z" fill="#fffdf9"/>
+    </g>
+    <use href="#peak" fill="none" stroke="#557d94" stroke-width="3.5"/>
+    <g fill="#3e5267">
+      <ellipse cx="222" cy="200" rx="4.7" ry="6.4"/>
+      <ellipse cx="267" cy="200" rx="4.7" ry="6.4"/>
+    </g>
+    <path d="M237 206q7 9 15 0" fill="none" stroke="#3e5267" stroke-width="3"/>
+    <g fill="#e8a9b3">
+      <ellipse cx="207" cy="209" rx="10" ry="5"/><ellipse cx="281" cy="209" rx="10" ry="5"/>
+    </g>
+    <!-- A low puff of snow breaks the straight edge of the silhouette. -->
+    <path d="M85 270q-18-1-16-14 2-11 15-10 2-21 21-20 15 0 21 13 16-5 22 8 12-1 15 10 2 12-14 13Z" fill="#fffdf9" stroke="#93adc0" stroke-width="2.8"/>
+    <path d="M407 65q1 9 9 12-8 2-9 12-2-10-10-12 8-3 10-12Z" fill="#e4a4b7"/>
+    <path d="M111 134q1 7 7 9-6 2-7 9-2-7-8-9 6-2 8-9Z" fill="#9ebed2"/>
+  </g>
+</svg>
