@@ -1,7 +1,7 @@
 import {Fragment} from "react";
 
 const root = "/courses/psychology-statistics/topic-2/";
-const paths = [root, root + "variability/", root + "distributions/"];
+const paths = [root, root + "variability/", root + "distributions/", root + "practice/"];
 
 export default function PartNav({current}) {
   return <nav className="topic-kicker" aria-label="Части Topic 2">

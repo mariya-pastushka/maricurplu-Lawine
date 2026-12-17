@@ -150,6 +150,19 @@
 .topic-prompt p { margin: 8px 0 12px; }
 .topic-prompt .topic-task { margin: 13px 0 0; font-weight: 600; }
 .topic-solution h4 { margin: 0; color: var(--topic-warm); font-size: .86rem; }
+.practice-solution summary {
+  width: fit-content;
+  margin: 10px 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #345a72;
+  background: #e5eff5;
+  cursor: pointer;
+  font-weight: 600;
+}
+.practice-solution summary:hover { background: #d8e9f2; }
+.practice-solution .topic-solution { padding-top: 0; }
+.practice-solution .topic-solution p:first-child { margin-top: 0; }
 .topic-solution p { margin: 14px 0 0; }
 .topic-solution li p { margin-top: 8px; }
 .topic-solution ol, .topic-solution ul, .topic-choice { padding-left: 1.45rem; margin: 10px 0 0; }

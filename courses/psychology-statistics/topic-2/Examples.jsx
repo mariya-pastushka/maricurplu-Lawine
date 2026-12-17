@@ -137,7 +137,7 @@ export default function Example({name, children}) {
   return <WorkedExample copy={examples[name]} Visual={visuals[name]}>{children}</WorkedExample>;
 }
 
-export function WorkedExample({copy, Visual, children}) {
+export function WorkedExample({copy, Visual, illustration, collapsible = false, children}) {
   const [language, setLanguage] = useState("en");
   const id = useId();
   const ru = language === "ru";
@@ -156,13 +156,17 @@ export function WorkedExample({copy, Visual, children}) {
         <div id={id + "-prompt"} lang={language}>
           <p>{question}</p>
           {Visual && <Visual language={language}/>}
+          {illustration}
           <p className="topic-task">{task}</p>
         </div>
       </div>
-      <div className="topic-solution">
+      {collapsible ? <details className="practice-solution">
+        <summary>Решение</summary>
+        <div className="topic-solution">{children}</div>
+      </details> : <div className="topic-solution">
         <h4>Разбор</h4>
         {children}
-      </div>
+      </div>}
     </article>
   );
 }
