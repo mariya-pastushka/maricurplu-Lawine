@@ -11,6 +11,20 @@ export default async function CoursePage({params}){
   if(!course) notFound();
   return <main id="main" className="course-page">
     <a className="back" href="/#catalog"><Icon name="prev" size={17}/> Все курсы</a>
-    <section className="course-overview"><div><p className="eyebrow">{course.category}</p><h1>{course.title}</h1><p>{course.intro}</p><a className="course-contact" href={telegram} target="_blank" rel="noopener noreferrer">Обсудить курс <Icon name="telegram" size={17}/></a></div><img src={course.cover} alt={course.alt} width="500" height="230"/></section>
+    <section className="course-overview">
+      <div>
+        {!course.topic && <p className="eyebrow">{course.category}</p>}
+        <h1>{course.title}</h1>
+        {course.topic ? (
+          <a className="course-contact" href={course.topic.href} lang="en">{course.topic.label} <Icon name="next" size={17}/></a>
+        ) : (
+          <>
+            <p>{course.intro}</p>
+            <a className="course-contact" href={telegram} target="_blank" rel="noopener noreferrer">Обсудить курс <Icon name="telegram" size={17}/></a>
+          </>
+        )}
+      </div>
+      <img src={course.cover} alt={course.alt} width="500" height="230"/>
+    </section>
   </main>
 }
