@@ -67,6 +67,12 @@ footer a { display:inline-flex; align-items:center; gap:6px }
 .course-overview h1 { margin:12px 0 24px; font-size:clamp(36px,4.5vw,70px); line-height:1; letter-spacing:-.06em; font-weight:550 }
 .course-overview img { width:100%; height:auto; border-radius:16px }
 .course-contact { margin-top:25px; padding:11px 18px; border-radius:25px; gap:10px; color:white; background:#335c75 }
+.course-password { display:grid; gap:10px; max-width:290px }
+.course-password label { font-weight:600 }
+.course-password input { min-width:0; width:100%; padding:10px 13px; border:1px solid #91aaba; border-radius:10px; color:inherit; font:inherit }
+.course-password .course-contact { justify-self:start; margin-top:4px; border:0 }
+.course-password .course-contact:disabled { opacity:.7; cursor:wait }
+.course-password-error { color:#a63260; font-size:14px }
 @media (max-width:900px) { .course-card { flex-basis:calc((100% - 32px)/2.28) } .hero { min-height:315px } .hero h1 { font-size:clamp(62px,8vw,76px) } .hero-copy { padding-left:0 } .masthead { min-height:70px } }
 @media (max-width:650px) {
   :root { --gutter:22px }
