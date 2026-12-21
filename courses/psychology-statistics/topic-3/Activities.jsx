@@ -141,8 +141,8 @@ function Response({exercise, language}) {
   </div>;
 }
 
-export function Practice() {
-  return questions.map((q,i)=>
+export function Practice({items = questions}) {
+  return items.map((q,i)=>
     <WorkedExample key={i} collapsible copy={{
       en:["Question " + (i+1), "", q.en], ru:["Задание " + (i+1), "", q.ru]
     }} renderResponse={lang=><Response exercise={q} language={lang}/>}>

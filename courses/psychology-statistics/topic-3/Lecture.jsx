@@ -1,5 +1,6 @@
 import {Icon} from "../../../components/Icons";
 import {Formula, Fraction, Ratio} from "../topic-2/Math";
+import PartNav from "../topic-2/PartNav";
 import {Practice, WorkbookExample} from "./Activities";
 import {CloudExplorer, WorkbookPanels} from "./Figures";
 import "../topic-2/topic.css";
@@ -28,7 +29,7 @@ export default function Lecture() {
       <a className="back" href="/courses/psychology-statistics/"><Icon name="prev" size={17}/> Статистика в психологии</a>
       <div className="topic-hero-grid">
         <div>
-          <p className="topic-kicker"><span>Topic 3</span> · Часть 1</p>
+          <PartNav topic={3} current={1}/>
           <h1>Корреляция</h1>
           <p className="topic-lead">Если два человека запомнили разное число слов, у кого из них окажется выше балл за чтение? Чтобы увидеть закономерность, соберём пары результатов, нанесём их на график и посмотрим, что о них говорит коэффициент Пирсона.</p>
         </div>
@@ -130,6 +131,7 @@ export default function Lecture() {
         <Section id="practice">
           <p>В тестах выбери вариант и нажми «Check answer». В открытых вопросах запиши свой ход мысли и сверь его с разбором. Кнопка «Решение» доступна сразу у каждого задания. Маленькая кнопка RU переводит условие и варианты ответа.</p>
           <Practice/>
+          <a className="topic-next" href="./significance/">Часть 2 · Значимость корреляции <Icon name="next" size={16}/></a>
         </Section>
       </div>
     </div>
