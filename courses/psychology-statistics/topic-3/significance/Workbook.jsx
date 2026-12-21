@@ -157,7 +157,7 @@ function ReportMatrix({language}) {
 const visuals = {chance: NullPlot, jobs: JobPlots, spss: SpssTable, report: ReportMatrix};
 
 export function Example({name, children}) {
-  return <WorkedExample copy={copies[name]} Visual={visuals[name]}>{children}</WorkedExample>;
+  return <WorkedExample fullLanguageButton copy={copies[name]} Visual={visuals[name]}>{children}</WorkedExample>;
 }
 
 const moodPlots = [

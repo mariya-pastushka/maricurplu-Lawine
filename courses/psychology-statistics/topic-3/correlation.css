@@ -1,4 +1,44 @@
 .corr-page .topic-article { min-width: 0; }
+.corr-page .topic-translate-full {
+  flex: none;
+  padding: 7px 15px;
+  min-height: 42px;
+  background: #e2eff7;
+  border-color: #89aec5;
+  color: #224e69;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.corr-page .topic-translate-full:hover { background: #cfe4f0; }
+.exercise-material { display: grid; gap: 12px; margin: 16px 0; }
+.exercise-material > * {
+  margin: 0;
+  padding: clamp(9px, 2vw, 17px);
+  min-width: 0;
+  border: 1px solid var(--topic-border);
+  border-radius: 10px;
+  background: white;
+}
+.topic-article .exercise-caption {
+  margin: 0 0 8px;
+  font-size: .94rem;
+  font-weight: 650;
+  color: #33566e;
+}
+.exercise-panel .corr-plot { margin-block: 10px 0; }
+.exercise-data .topic-table { margin: 0; }
+.exercise-data .topic-table td { font-variant-numeric: tabular-nums; }
+.exercise-bars dl { display: grid; gap: 10px; margin: 10px 0 0; }
+.exercise-bars dl > div { display: grid; grid-template-columns: minmax(97px, 1fr) minmax(80px, 2fr); gap: 8px; align-items: center; }
+.exercise-bars dd { display: flex; align-items: center; gap: 7px; margin: 0; }
+.exercise-bar-track { flex: 1; height: 15px; background: #edf3f7; border-radius: 3px; }
+.exercise-bar-track > span { display: block; height: 100%; background: #608ba7; border-radius: inherit; }
+.exercise-bars dd strong { min-width: 3ch; font-variant-numeric: tabular-nums; }
+.exercise-conclusion { padding: 12px; background: #f0f6fa; border-radius: 6px; }
+@media (max-width: 535px) {
+  .corr-page .topic-prompt-heading { flex-wrap: wrap; }
+  .exercise-panel .corr-plot svg { font-size: 17px; }
+}
 .corr-tool {
   min-width: 0;
   margin: 18px 0;

@@ -15,8 +15,8 @@ export function Table({headers, rows, total}) {
   return (
     <table className="topic-table">
       <thead><tr>{headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
-      <tbody>{rows.map(([label, ...values]) => (
-        <tr key={label}><th scope="row">{label}</th>{values.map((value, i) => <td key={i}>{value}</td>)}</tr>
+      <tbody>{rows.map(([label, ...values], row) => (
+        <tr key={row}><th scope="row">{label}</th>{values.map((value, i) => <td key={i}>{value}</td>)}</tr>
       ))}</tbody>
       {total && <tfoot><tr><th scope="row">{total[0]}</th>{total.slice(1).map((value, i) => <td key={i}>{value}</td>)}</tr></tfoot>}
     </table>
@@ -137,7 +137,7 @@ export default function Example({name, children}) {
   return <WorkedExample copy={examples[name]} Visual={visuals[name]}>{children}</WorkedExample>;
 }
 
-export function WorkedExample({copy, Visual, illustration, renderResponse, collapsible = false, children}) {
+export function WorkedExample({copy, Visual, illustration, renderResponse, collapsible = false, fullLanguageButton = false, taskBeforeVisual = false, children}) {
   const [language, setLanguage] = useState("en");
   const id = useId();
   const ru = language === "ru";
@@ -147,17 +147,18 @@ export function WorkedExample({copy, Visual, illustration, renderResponse, colla
       <div className="topic-prompt">
         <div className="topic-prompt-heading">
           <h3 id={id} lang={language}>{title}</h3>
-          <button type="button" className="topic-translate" aria-controls={id + "-prompt"}
-            aria-label={ru ? "Вернуть английское условие" : "Перевести условие на русский"}
+          <button type="button" className={fullLanguageButton ? "topic-translate topic-translate-full" : "topic-translate"} aria-controls={id + "-prompt"}
+            aria-label={fullLanguageButton ? undefined : (ru ? "Вернуть английское условие" : "Перевести условие на русский")}
             onClick={() => setLanguage(ru ? "en" : "ru")}>
-            {ru ? "EN" : "RU"}
+            {fullLanguageButton ? (ru ? "На английском" : "На русском") : (ru ? "EN" : "RU")}
           </button>
         </div>
         <div id={id + "-prompt"} lang={language}>
           <p>{question}</p>
+          {taskBeforeVisual && <p className="topic-task">{task}</p>}
           {Visual && <Visual language={language}/>}
           {illustration}
-          <p className="topic-task">{task}</p>
+          {!taskBeforeVisual && <p className="topic-task">{task}</p>}
           {renderResponse?.(language)}
         </div>
       </div>

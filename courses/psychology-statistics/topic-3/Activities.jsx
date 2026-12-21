@@ -2,6 +2,9 @@
 
 import {useId, useState} from "react";
 import {WorkedExample} from "../topic-2/Examples";
+import {Fraction} from "../topic-2/Math";
+import Evidence from "./practice/Evidence";
+import {questions} from "./practice/correlation";
 import {CountryFigure, MatrixFigure} from "./Figures";
 
 const workbook = {
@@ -36,85 +39,7 @@ const visuals = {
   matrix: MatrixFigure
 };
 export function WorkbookExample({name, children}) {
-  return <WorkedExample copy={workbook[name]} Visual={visuals[name]}>{children}</WorkedExample>;
-}
-
-const questions = [
-  {
-    en:"You plot reading scores against words recalled for 18 children. What does one dot represent?",
-    ru:"Ты строишь график баллов за чтение и числа слов, которые запомнили 18 детей. Что означает одна точка?",
-    choices:[["One child's two scores","Два результата одного ребёнка"],["Two different children","Двух разных детей"],["The mean reading score","Средний балл за чтение"]], correct:0,
-    solution:["Возьми одного ребёнка и найди оба его результата. Первый задаёт координату по горизонтали, второй — по вертикали. Вместе они определяют одну точку.","При равных парах у разных детей точки могут наложиться. Даже в этом случае каждая исходная строка соответствует одному ребёнку."]
-  },
-  {
-    en:"Draw a scatter plot for study sessions (X) and recalled items (Y): (1, 3), (2, 5), (3, 4), (4, 7). Give the direction in one sentence.",
-    ru:"Построй диаграмму для числа занятий (X) и запомненных элементов (Y): (1; 3), (2; 5), (3; 4), (4; 7). Опиши направление одним предложением.",
-    solution:["На оси X отметь 1–4, на оси Y — числа до 7. Из каждой отметки X поднимись до своего Y. Третья точка находится ниже второй, четвёртая — выше обеих.","В этой выборке при большем числе занятий в целом вспоминают больше элементов. Связь положительная, хотя результаты не растут строго на каждом шаге."],
-    draw:true
-  },
-  {
-    en:"In the historical nutrition dataset, countries with higher calorie intake generally had lower infant mortality. Which sign fits?",
-    ru:"В исторической выборке стран более высокой калорийности обычно соответствовала меньшая младенческая смертность. Какой знак подходит?",
-    choices:[["Positive","Положительный"],["Negative","Отрицательный"],["Zero","Ноль"]],correct:1,
-    solution:["При движении вправо по оси калорийности облако в целом опускается. Одному высокому значению обычно соответствует низкое значение другой переменной. Поэтому знак отрицательный."]
-  },
-  {
-    en:"The means are x̄ = 5 and ȳ = 20. Locate A(7, 14), B(3, 24) and C(5, 27) relative to the mean lines. Which points contribute a negative product of deviations?",
-    ru:"Средние равны x̄ = 5 и ȳ = 20. Куда относительно линий средних попадут A(7; 14), B(3; 24) и C(5; 27)? У каких точек произведение отклонений отрицательное?",
-    solution:["A правее и ниже центра — IV квадрант. Произведение равно (+2) × (−6) = −12. B левее и выше — II квадрант, (−2) × (+4) = −8.","C лежит на вертикальной линии среднего X. Она не попадает внутрь квадранта. Её произведение равно 0 × 7 = 0. Отрицательный вклад дают A и B."]
-  },
-  {
-    en:"Which sample shows the strongest linear association: A (r = +0.55), B (r = −0.81) or C (r = +0.24)?",
-    ru:"В какой выборке наиболее тесная линейная связь: A (r = +0,55), B (r = −0,81) или C (r = +0,24)?",
-    choices:[["A","A"],["B","B"],["C","C"]],correct:1,
-    solution:["Сравниваем модули: 0,55, 0,81 и 0,24. Максимум у B. Минус сообщает, что облако направлено вниз; по силе связи B опережает A и C."]
-  },
-  {
-    en:"For X = 1, 2, 3 and paired Y = 3, 2, 1, calculate Pearson’s r using deviations from the means.",
-    ru:"Для X = 1, 2, 3 и попарных Y = 3, 2, 1 найди r Пирсона через отклонения от средних.",
-    solution:["Оба средних равны 2. Отклонения X: −1, 0, +1. Отклонения Y: +1, 0, −1. Сумма попарных произведений равна −1 + 0 − 1 = −2.","Суммы квадратов по X и по Y равны 2 и 2. Корень из их произведения равен 2. Делим −2 на 2 и получаем r = −1. Все три точки лежат на нисходящей прямой."]
-  },
-  {
-    en:"Pearson’s r is zero for a U-shaped set of points. Which conclusion is justified?",
-    ru:"У точек на U-образной кривой коэффициент Пирсона равен нулю. Какой вывод обоснован?",
-    choices:[["X and Y must be independent","X и Y обязательно независимы"],["All Y values are equal","Все значения Y одинаковы"],["A nonlinear pattern can still be present","Нелинейная закономерность всё ещё возможна"]],correct:2,
-    solution:["Коэффициент измеряет линейную тенденцию. На левой ветви U при росте X значения Y уменьшаются, на правой увеличиваются. В симметричном примере эти вклады компенсируются, хотя форма графика закономерна."]
-  },
-  {
-    en:"In the workbook matrix, read verbal–music and maths–intrapersonal. Which pair is more strongly related, and whose judgements were measured?",
-    ru:"Найди в матрице пары «вербальные — музыкальные» и «математические — внутриличностные». Какая связь сильнее и чьи оценки измерены?",
-    solution:["На пересечении первой пары стоит 0,37, на пересечении второй — 0,51. Обе связи положительные. Модуль 0,51 больше, значит, теснее связана вторая пара.","Данные получены из родительских оценок способностей старшего ребёнка. Вывод относится к этим оценкам; результаты независимых тестов в таблице не представлены."]
-  },
-  {
-    en:"How many distinct pairs of different variables are there in a 7 × 7 correlation matrix?",
-    ru:"Сколько уникальных пар разных переменных содержит корреляционная матрица 7 × 7?",
-    choices:[["49","49"],["42","42"],["21","21"]],correct:2,
-    solution:["Семь диагональных ячеек — это связи переменных с собой. Из 49 ячеек остаются 42. Каждая пара записана дважды, по обе стороны диагонали. Половина от 42 — 21."]
-  },
-  {
-    en:"A student writes: “The country-level correlation proves that an individual who drinks more will die of cirrhosis.” Rewrite the result using the available evidence.",
-    ru:"Студент пишет: «Корреляция по странам доказывает, что человек, который больше пьёт, умрёт от цирроза». Как переписать вывод в рамках имеющихся данных?",
-    solution:["Подходящий ответ: «В этой выборке стран более высокое среднее потребление алкоголя связано с более высоким показателем смертности от цирроза и алкоголизма».","Единица наблюдения — страна. Пары индивидуальных измерений здесь отсутствуют. Кроме того, наблюдаемая связь сама по себе не выделяет причинный эффект и не позволяет предсказать судьбу отдельного человека."]
-  },
-  {
-    en:"The same reaction times are converted from seconds to milliseconds. The other variable is unchanged. What happens to r?",
-    ru:"Время реакции перевели из секунд в миллисекунды, а вторую переменную оставили прежней. Что произойдёт с r?",
-    choices:[["Its sign reverses","Его знак сменится"],["It stays the same","Он останется прежним"],["It increases a thousandfold","Он вырастет в тысячу раз"]],correct:1,
-    solution:["Все отклонения времени умножаются на 1000. В формуле r и числитель, и знаменатель увеличиваются в 1000 раз. Этот множитель сокращается. Наклон прямой в числовых единицах может измениться, теснота и направление связи сохраняются."]
-  },
-  {
-    en:"A researcher wants to examine anxiety and depressive symptoms. Specify the observation unit, the two measurements, a suitable plot and one conclusion that would go beyond that plot.",
-    ru:"Исследователь хочет изучить тревогу и выраженность депрессивных симптомов. Назови единицу наблюдения, два измерения, подходящий график и один вывод, для которого графика недостаточно.",
-    solution:["Одна строка — один участник. В один и тот же период у него получают балл тревоги и балл выраженности депрессивных симптомов. Эти два значения дают координаты точки на диаграмме рассеяния.","Если облако идёт вверх, можно описать положительную связь баллов в выборке. Вывод «тревога вызвала депрессивные симптомы» требует данных о причинности; из направления облака он не следует."]
-  }
-];
-
-function PlotAnswer() {
-  return <figure className="topic-figure corr-plot"><figcaption>Число запомненных элементов</figcaption>
-    <svg viewBox="0 0 320 152" role="img" aria-label="Точки (1; 3), (2; 5), (3; 4), (4; 7)">
-      {Array.from({length:8},(_,i)=><g key={i}><line x1="32" x2="302" y1={124-i*15} y2={124-i*15} stroke="#cbdce6"/><text x="21" y={128-i*15}>{i}</text></g>)}
-      {[[1,3],[2,5],[3,4],[4,7]].map(([x,y])=><g key={x}><circle cx={x*60} cy={124-y*15} r="5" fill="#486f89"/><text x={x*60} y="146" textAnchor="middle">{x}</text></g>)}
-    </svg><figcaption>Число занятий</figcaption></figure>;
+  return <WorkedExample fullLanguageButton copy={workbook[name]} Visual={visuals[name]}>{children}</WorkedExample>;
 }
 
 function Response({exercise, language}) {
@@ -142,12 +67,18 @@ function Response({exercise, language}) {
 }
 
 export function Practice({items = questions}) {
-  return items.map((q,i)=>
-    <WorkedExample key={i} collapsible copy={{
-      en:["Question " + (i+1), "", q.en], ru:["Задание " + (i+1), "", q.ru]
-    }} renderResponse={lang=><Response exercise={q} language={lang}/>}>
-      {q.solution.map(line=><p key={line}>{line}</p>)}
-      {q.draw && <PlotAnswer/>}
-    </WorkedExample>
-  );
+  return items.map((q, i) => <WorkedExample key={q.title[0]} fullLanguageButton collapsible taskBeforeVisual
+    copy={{
+      en: [(i+1) + ". " + q.title[0], q.context[0], q.task[0]],
+      ru: [(i+1) + ". " + q.title[1], q.context[1], q.task[1]]
+    }}
+    Visual={({language}) => <Evidence figures={q.figures} language={language}/>}
+    renderResponse={language => <Response exercise={q} language={language}/>}>
+    <ol>{q.steps.map(step => <li key={step}>{step}</li>)}</ol>
+    {q.division && <div className="topic-equation">
+      <Fraction numerator={q.division[0]} denominator={q.division[1]}/> = {(q.division[0]/q.division[1]).toLocaleString("ru-RU")}
+    </div>}
+    {q.solutionFigures && <Evidence figures={q.solutionFigures} language="ru"/>}
+    <p className="exercise-conclusion"><strong>Ответ.</strong> {q.answer}</p>
+  </WorkedExample>);
 }

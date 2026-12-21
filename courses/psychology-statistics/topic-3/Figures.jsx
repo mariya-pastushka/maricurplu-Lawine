@@ -10,22 +10,22 @@ import d from "./figures/d.png";
 import e from "./figures/e.png";
 import f from "./figures/f.png";
 
-function Scatter({points, xticks, yticks, xTitle, yTitle, selected, means, trend, language}) {
+export function Scatter({points, xticks, yticks, xTitle, yTitle, selected, means, trend, language, pointLabels = []}) {
   const clip = useId();
   const left = 43, right = 448, top = 20, bottom = 221;
   const x = value => left + (value - xticks[0]) * (right-left) / (xticks.at(-1)-xticks[0]);
   const y = value => bottom - (value - yticks[0]) * (bottom-top) / (yticks.at(-1)-yticks[0]);
   const {meanX, meanY, slope} = describePairs(points);
   const trendY = v => meanY + slope * (v-meanX);
-  const pointList = points.map(([px,py]) => "(" + format(px,language) + "; " + format(py,language) + ")").join(", ");
+  const pointList = points.map(([px,py], i) => (pointLabels[i] || "") + "(" + format(px,language) + "; " + format(py,language) + ")").join(", ");
   return <figure className="topic-figure corr-plot">
     <figcaption>{yTitle}</figcaption>
     <svg viewBox="0 0 474 251" role="img" aria-label={xTitle + " × " + yTitle + ". " + pointList}>
       <defs><clipPath id={clip}><rect x={left} y={top} width={right-left} height={bottom-top}/></clipPath></defs>
       {xticks.map(v => <g key={v}><line x1={x(v)} x2={x(v)} y1={top} y2={bottom} stroke="#ccdae1"/>
-        <text x={x(v)} y="242" textAnchor="middle">{v}</text></g>)}
+        <text x={x(v)} y="242" textAnchor="middle">{format(v,language)}</text></g>)}
       {yticks.map(v => <g key={v}><line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke="#ccdae1"/>
-        <text x={left-6} y={y(v)+4} textAnchor="end">{v}</text></g>)}
+        <text x={left-6} y={y(v)+4} textAnchor="end">{format(v,language)}</text></g>)}
       {means && <g stroke="#ab526f" strokeWidth="1.8" strokeDasharray="5 4">
         <line x1={x(meanX)} x2={x(meanX)} y1={top} y2={bottom}/>
         <line x1={left} x2={right} y1={y(meanY)} y2={y(meanY)}/>
@@ -34,6 +34,7 @@ function Scatter({points, xticks, yticks, xTitle, yTitle, selected, means, trend
         y2={y(trendY(xticks.at(-1)))} stroke="#6b885e" strokeWidth="2.5"/>}
       {points.map(([px,py],i) => <circle key={i} cx={x(px)} cy={y(py)} r={selected===i ? 6.8 : 4.5}
         fill={selected===i ? "#aa486b" : "#446f8c"} stroke="#fff" strokeWidth=".8"/>)}
+      {points.map(([px,py],i) => pointLabels[i] && <text key={i} x={x(px)+7} y={y(py)-6} fill="#71334d" fontWeight="bold">{pointLabels[i]}</text>)}
       {means && [["II",left+9,top+14],["I",right-12,top+14],["III",left+9,bottom-7],["IV",right-18,bottom-7]].map(([name,px,py])=>
         <text key={name} x={px} y={py} fill="#9e526e">{name}</text>)}
     </svg>
