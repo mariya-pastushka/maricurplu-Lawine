@@ -15,10 +15,12 @@ export default async function CoursePage({params}){
     <a className="back" href="/#catalog"><Icon name="prev" size={17}/> Все курсы</a>
     <section className="course-overview">
       <div>
-        {!course.topic && <p className="eyebrow">{course.category}</p>}
+        {!course.lessons && <p className="eyebrow">{course.category}</p>}
         <h1>{course.title}</h1>
-        {course.topic ? (
-          <a className="course-contact" href={course.topic.href} lang="en">{course.topic.label} <Icon name="next" size={17}/></a>
+        {course.lessons ? (
+          <nav aria-label="Темы курса" className="course-topic-links">
+            {course.lessons.map(lesson => <a key={lesson.href} className="course-contact" href={lesson.href} lang="en">{lesson.label} <Icon name="next" size={17}/></a>)}
+          </nav>
         ) : (
           <>
             <p>{course.intro}</p>
