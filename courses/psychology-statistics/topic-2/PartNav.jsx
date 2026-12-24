@@ -2,7 +2,7 @@ import {Fragment} from "react";
 
 const parts = {
   2: ["", "variability/", "distributions/", "practice/"],
-  3: ["", "significance/", "ranks/"]
+  3: ["", "significance/", "ranks/", "practice/"]
 };
 
 export default function PartNav({current, topic = 2}) {

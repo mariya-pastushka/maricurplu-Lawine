@@ -66,11 +66,11 @@ function Response({exercise, language}) {
   </div>;
 }
 
-export function Practice({items = questions}) {
+export function Practice({items = questions, start = 1}) {
   return items.map((q, i) => <WorkedExample key={q.title[0]} fullLanguageButton collapsible taskBeforeVisual
     copy={{
-      en: [(i+1) + ". " + q.title[0], q.context[0], q.task[0]],
-      ru: [(i+1) + ". " + q.title[1], q.context[1], q.task[1]]
+      en: [(start+i) + ". " + q.title[0], q.context[0], q.task[0]],
+      ru: [(start+i) + ". " + q.title[1], q.context[1], q.task[1]]
     }}
     Visual={({language}) => <Evidence figures={q.figures} language={language}/>}
     renderResponse={language => <Response exercise={q} language={language}/>}>
