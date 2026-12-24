@@ -1,0 +1,9 @@
+.rank-plots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.rank-plots figure { margin: 0; padding: 8px; background: white; border: 1px solid var(--topic-border); border-radius: 8px; }
+.rank-plots img { display: block; width: 100%; height: auto; }
+.rank-plots figcaption { padding: 3px; font-weight: 600; color: #355b71; }

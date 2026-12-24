@@ -111,6 +111,7 @@ export default function SignificanceLesson() {
         <Section id="practice">
           <p>Используй график или таблицу в карточке. Во всех заданиях проверка двусторонняя. Порог значимости дан в условии, когда он нужен. «На русском» переводит задание, а «Решение» открывает разбор даже до ответа.</p>
           <Practice items={questions}/>
+          <a className="topic-next" href="../ranks/">Часть 3 · Ранги, выбросы и причины <Icon name="next" size={16}/></a>
         </Section>
       </div>
     </div>
